@@ -5,7 +5,7 @@ require "yaml"
 
 class RecordingStudioInternationalizationTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.3.1", ::RecordingStudioInternationalization::VERSION
+    assert_equal "0.4.0", ::RecordingStudioInternationalization::VERSION
 
     root_lock = File.read(File.expand_path("../Gemfile.lock", __dir__))
     dummy_lock = File.read(File.expand_path("dummy/Gemfile.lock", __dir__))
@@ -64,8 +64,10 @@ class RecordingStudioInternationalizationTest < Minitest::Test
     refute_includes gemspec, '"~> 8.1.0"'
     refute_includes gemspec, '">= 6.1"'
     refute_includes gemspec, '">= 4.2"'
-    assert_includes root_gemfile, 'github: "bowerbird-app/RecordingStudio", tag: "v7.7.1"'
-    assert_includes root_gemfile, 'github: "bowerbird-app/flatpack", tag: "v0.1.378"'
+    assert_includes root_gemfile, '"~> 7.17", github: "bowerbird-app/RecordingStudio", tag: "v7.17.0"'
+    assert_includes root_gemfile, '"~> 0.5", github: "bowerbird-app/flatpack", tag: "v0.5.42"'
+    refute_includes root_gemfile, 'tag: "v7.7.1"'
+    refute_includes root_gemfile, 'tag: "v0.1.378"'
     assert_includes root_gemfile, 'gem "puma", ">= 8.0.3"'
     refute_match(/gem "puma", "8\./, root_gemfile)
     refute_includes root_gemfile, 'tag: "v6.3.0"'
@@ -105,25 +107,39 @@ class RecordingStudioInternationalizationTest < Minitest::Test
   def test_dummy_gemfile_pins_sibling_github_tags
     gemfile = File.read(File.expand_path("dummy/Gemfile", __dir__))
 
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio", tag: "v7.7.1"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.54.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_trashable", tag: "v1.2.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_root_switchable", tag: "v0.16.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.9.1"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_cache", tag: "v0.7.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/flatpack", tag: "v0.1.378"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_users", tag: "v0.36.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_admin", tag: "v2.19.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_attachable", tag: "v0.32.1"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_logs", tag: "v0.8.1"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_api", tag: "v1.15.0"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_moveable", tag: "v6.0.1"'
-    assert_includes gemfile, 'github: "bowerbird-app/RecordingStudio_icons", tag: "v0.4.1"'
+    assert_includes gemfile, '"~> 7.17", github: "bowerbird-app/RecordingStudio", tag: "v7.17.0"'
+    assert_includes gemfile, '"~> 0.70", github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.70.0"'
+    assert_includes gemfile, '"~> 1.3", github: "bowerbird-app/RecordingStudio_trashable", tag: "v1.3.4"'
+    assert_includes gemfile, '"~> 0.22", github: "bowerbird-app/RecordingStudio_root_switchable", tag: "v0.22.1"'
+    assert_includes gemfile, '"~> 0.11", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.11.1"'
+    assert_includes gemfile, '"~> 0.10", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.10.0"'
+    assert_includes gemfile, '"~> 0.5", github: "bowerbird-app/flatpack", tag: "v0.5.42"'
+    assert_includes gemfile, '"~> 0.59", github: "bowerbird-app/RecordingStudio_users", tag: "v0.59.0"'
+    assert_includes gemfile, '"~> 2.34", github: "bowerbird-app/RecordingStudio_admin", tag: "v2.34.1"'
+    assert_includes gemfile, '"~> 0.49", github: "bowerbird-app/RecordingStudio_attachable", tag: "v0.49.2"'
+    assert_includes gemfile, '"~> 0.9", github: "bowerbird-app/RecordingStudio_logs", tag: "v0.9.0"'
+    assert_includes gemfile, '"~> 0.12", github: "bowerbird-app/RecordingStudio_orderable", tag: "v0.12.4"'
+    assert_includes gemfile, '"~> 1.33", github: "bowerbird-app/RecordingStudio_api", tag: "v1.33.0"'
+    assert_includes gemfile, '"~> 6.1", github: "bowerbird-app/RecordingStudio_moveable", tag: "v6.1.1"'
+    assert_includes gemfile, '"~> 0.5", github: "bowerbird-app/RecordingStudio_icons", tag: "v0.5.0"'
     assert_includes gemfile, 'gem "puma", ">= 8.0.3"'
     refute_match(/gem "puma", "8\./, gemfile)
     refute_includes gemfile, 'gem "view_component"'
+    refute_includes gemfile, 'tag: "v7.7.1"'
+    refute_includes gemfile, 'tag: "v0.54.0"'
+    refute_includes gemfile, 'tag: "v1.2.0"'
+    refute_includes gemfile, 'tag: "v0.16.0"'
+    refute_includes gemfile, 'tag: "v0.9.1"'
+    refute_includes gemfile, 'tag: "v0.7.0"'
+    refute_includes gemfile, 'tag: "v0.1.378"'
+    refute_includes gemfile, 'tag: "v0.36.0"'
+    refute_includes gemfile, 'tag: "v2.19.0"'
+    refute_includes gemfile, 'tag: "v0.32.1"'
+    refute_includes gemfile, 'tag: "v0.8.1"'
+    refute_includes gemfile, 'tag: "v1.15.0"'
+    refute_includes gemfile, 'tag: "v6.0.1"'
+    refute_includes gemfile, 'tag: "v0.4.1"'
     refute_includes gemfile, 'tag: "v4.7.0"'
-    refute_includes gemfile, 'tag: "v0.9.0"'
     refute_includes gemfile, 'tag: "v0.1.196"'
     refute_includes gemfile, "recording_studio/v3.0.0"
     refute_includes gemfile, 'tag: "v4.6.0"'
@@ -138,8 +154,8 @@ class RecordingStudioInternationalizationTest < Minitest::Test
     refute_includes gemfile, 'tag: "v0.1.177"'
     refute_includes gemfile, 'tag: "v0.1.133"'
     refute_includes gemfile, 'tag: "v0.10.1"'
-    refute_includes gemfile, 'tag: "v0.10.0"'
     refute_includes gemfile, 'tag: "0.3.1"'
+    refute_includes gemfile, 'tag: "0.4.0"'
   end
 
   def test_dummy_schema_includes_accessible_depends_on_recording_id

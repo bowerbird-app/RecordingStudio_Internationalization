@@ -196,17 +196,17 @@ The `gem_template` helper provides access to all engine routes.
 
 ## RecordingStudio Host-App Check
 
-This dummy app uses Recording Studio `v7.7.1` (`>= 7.0, < 8` in the gemspec). Keep
+This dummy app uses Recording Studio `v7.17.0` (`>= 7.0, < 8` in the gemspec). Keep
 `config.require_recordable_declarations = true`, declare every configured recordable with
 `recording_studio_recordable(...)`, and create roots with `RecordingStudio.create_root_recording!(recordable)`.
 `RecordingStudio.root_recording_for(recordable)` only finds an existing root.
 Child recordings must be created with an explicit `parent_recording`.
 
-When Accessible is bundled, pin the dummy or host Gemfile to `v0.54.0`, add
-`recording_studio_trashable` at `v1.2.0` with `require: false`, run
+When Accessible is bundled, pin the dummy or host Gemfile to `v0.70.0`, add
+`recording_studio_trashable` at `v1.3.4` with `require: false`, run
 `bin/rails generate recording_studio_accessible:migrations`, migrate, and rebuild Tailwind after
-bumping FlatPack (`v0.1.378`). Users `v0.36.0` and Attachable `v0.32.1` also need
-Logs `v0.8.1`, API `v1.15.0`, Moveable `v6.0.1`, and Icons `v0.4.1` in the Gemfile,
+bumping FlatPack (`v0.5.42`). Users `v0.59.0` and Attachable `v0.49.2` also need
+Logs `v0.9.0`, Orderable `v0.12.4`, API `v1.33.0`, Moveable `v6.1.1`, and Icons `v0.5.0` in the Gemfile,
 plus `config/recording_studio_api.yml` with `shared: {}`.
 
 ---

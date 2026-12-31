@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+Development and dummy pins move to the current Recording Studio, sibling, and FlatPack tags. The published gemspec range is unchanged, so this is a development and dummy dependency bump. Runtime dependencies stay `rails` `>= 8.1.0` and `recording_studio` `>= 7.0, < 8.0`.
+
+### Changed
+
+- Root Gemfile pins Recording Studio `~> 7.17` at `v7.17.0` and FlatPack `~> 0.5` at `v0.5.42`.
+- Dummy Gemfile pins: Recording Studio `v7.17.0`, Accessible `v0.70.0`, Trashable `v1.3.4`, Root Switchable `v0.22.1`, Metrics `v0.11.1`, Cache `v0.10.0`, FlatPack `v0.5.42`, Users `v0.59.0`, Admin `v2.34.1`, Attachable `v0.49.2`, Logs `v0.9.0`, API `v1.33.0`, Moveable `v6.1.1`, and Icons `v0.5.0`.
+- Dummy Gemfile adds Orderable `~> 0.12` at `v0.12.4` with `require: false`. Admin `v2.34.1` requires Orderable, and it is not on RubyGems.
+- Git pins use `~> major.minor` plus the tag. `view_component` stays unpinned in the Gemfiles.
+
+### Upgrade notes
+
+- The gemspec still requires `recording_studio` `>= 7.0, < 8.0` and `rails` `>= 8.1.0`. Hosts already on Recording Studio 7 can bundle this release without a gemspec change.
+- This gem ships no migration. Copying the dummy Gemfile means adding the Orderable git pin beside Logs, API, Moveable, and Icons.
+- Hosts moving FlatPack from 0.1 to 0.5 should rebuild Tailwind. Recording Studio 7.8 notes that FlatPack 0.2 drops the manual `flat_pack/heroicons` importmap pin.
+
 ## [0.3.1] - 2026-11-18
 
 Development and dummy pins move to the current Recording Studio and FlatPack tags. The published gemspec range is unchanged.

@@ -12,16 +12,16 @@ class RecordingStudioInternationalizationTest < Minitest::Test
 
     assert_includes root_lock, "    rails (8.1.4.1)"
     assert_includes dummy_lock, "    rails (8.1.4.1)"
-    assert_includes root_lock, "    rack (3.2.8)"
-    assert_includes dummy_lock, "    rack (3.2.8)"
-    assert_includes root_lock, "    nokogiri (1.19.7-x86_64-linux-gnu)"
+    assert_includes root_lock, "    rack (3.2.9)"
+    assert_includes dummy_lock, "    rack (3.2.9)"
+    assert_includes root_lock, "    nokogiri (1.20.0-x86_64-linux-gnu)"
     assert_includes root_lock, "    loofah (2.25.3)"
     assert_includes root_lock, "    rails-html-sanitizer (1.7.2)"
-    assert_includes root_lock, "    puma (8.1.2)"
-    assert_includes dummy_lock, "    puma (8.1.2)"
+    assert_includes root_lock, "    puma (8.2.1)"
+    assert_includes dummy_lock, "    puma (8.2.1)"
     assert_includes root_lock, "  puma (>= 8.0.3)"
     assert_includes dummy_lock, "  puma (>= 8.0.3)"
-    assert_includes dummy_lock, "    net-ssh (7.3.8)"
+    assert_includes dummy_lock, "    net-ssh (7.3.10)"
     assert_includes dummy_lock, "    msgpack (1.8.7)"
   end
 

@@ -17,6 +17,8 @@ Development and dummy pins move to the current Recording Studio, sibling, and Fl
 - Dummy Gemfile pins: Recording Studio `v7.17.0`, Accessible `v0.70.0`, Trashable `v1.3.4`, Root Switchable `v0.22.1`, Metrics `v0.11.1`, Cache `v0.10.0`, FlatPack `v0.5.42`, Users `v0.59.0`, Admin `v2.34.1`, Attachable `v0.49.2`, Logs `v0.9.0`, API `v1.33.0`, Moveable `v6.1.1`, and Icons `v0.5.0`.
 - Dummy Gemfile adds Orderable `~> 0.12` at `v0.12.4` with `require: false`. Admin `v2.34.1` requires Orderable, and it is not on RubyGems.
 - Git pins use `~> major.minor` plus the tag. `view_component` stays unpinned in the Gemfiles.
+- Security: lockfile-only dependency updates (action_text-trix 2.1.20, bootsnap 1.27.1, brakeman 8.1.1, crass 1.0.10, jwt 3.3.1, kamal 2.13.0, net-ssh 7.3.10, nokogiri 1.20.0, omniauth 2.4.3, puma 8.2.1, rack 3.2.9, rack-protection 4.2.2, rdoc 8.2.0, simplecov 1.3.3, websocket-driver 0.9.2, websocket-extensions 0.2.0).
+- Ruby 3.3.14 (.ruby-version) for CVE-2026-132825.
 
 ### Upgrade notes
 
